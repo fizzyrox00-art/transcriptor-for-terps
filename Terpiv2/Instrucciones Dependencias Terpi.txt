@@ -1,0 +1,67 @@
+============================================================
+TERPI v2 - COMANDOS DE POWERSHELL PARA INSTALAR DEPENDENCIAS
+============================================================
+Recomendado: crear y activar un entorno virtual antes.
+  python -m venv .venv
+  .\.venv\Scripts\Activate.ps1
+============================================================
+
+--- 1. NUCLEO ---
+python -m pip install onnxruntime
+python -m pip install numpy
+python -m pip install scipy
+python -m pip install PyAudioWPatch
+python -m pip install psutil
+python -m pip install Pillow
+
+--- 2. TRADUCCION / NLP ---
+python -m pip install argostranslate
+python -m pip install stanza
+python -m pip install sherpa-onnx
+
+--- 3. GLOSARIO / DICCIONARIO ---
+python -m pip install rapidfuzz
+
+--- 4. INSTALACION COMPLETA EN UN SOLO COMANDO ---
+python -m pip install onnxruntime numpy scipy PyAudioWPatch psutil Pillow argostranslate stanza sherpa-onnx rapidfuzz
+
+--- 5. ESPEAK NG (herramienta de sistema, no pip) ---
+winget install -e --id eSpeak-NG.eSpeak-NG
+# Alternativa: choco install espeak-ng
+# Alternativa manual: https://github.com/espeak-ng/espeak-ng/releases
+# Verificar: espeak-ng --version
+
+--- 6. VERIFICAR INSTALACION ---
+python -m pip list
+python -c "import rapidfuzz; print('rapidfuzz', rapidfuzz.__version__)"
+
+--- 7. INSTALAR MODELOS ---
+Descargar los modelos 64l de Sherpa-ONNX kroko 
+https://huggingface.co/hudaiapa88/sherpa-stt-onnx/tree/main
+
+============================================================
+NOTAS
+============================================================
+- pyaudiowpatch es específico de Windows (WASAPI loopback).
+- ctranslate2 y sentencepiece suelen venir como dependencias
+  transitivas de argostranslate.
+- rapidfuzz se usa dentro del módulo glosario (no en Terpiv2.py).
+- Los modelos (Kroko, Silero, VoxLingua, Argos) NO se descargan
+  con pip; deben estar en las carpetas locales del proyecto.
+============================================================
+
+============================================================
+ESTRUCTURA ESPERADA DE CARPETAS
+============================================================
+Terpi/
+├── assets/
+│   ├── espeak-ng/
+│   ├── models/
+│   ├── dictionaries/
+│   ├── Fonts/
+│   ├── stanza/
+│   └── voice recon models/
+├── glosario/
+├── terpi.py
+├── Motor_Kroko.py
+└── Caddie.py

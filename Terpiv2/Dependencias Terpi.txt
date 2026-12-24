@@ -1,0 +1,11 @@
+onnxruntime
+numpy
+scipy
+pyaudiowpatch
+psutil
+pillow
+argostranslate
+stanza
+sherpa-onnx
+rapidfuzz
+eSpeakNG
