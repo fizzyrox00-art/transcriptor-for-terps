@@ -1,0 +1,40 @@
+# Terpi v2.0
+
+**Transcriptor y traductor en tiempo real para Windows.**
+
+Terpi captura el audio que está sonando en tu PC (WASAPI loopback), lo transcribe
+con **Kroko ASR** (modelos ONNX offline), lo traduce automáticamente entre
+**inglés y español** con **Argos Translate**, y resalta términos léxicos
+(médicos, técnicos, farmacológicos) usando un glosario con coincidencia difusa.
+
+Todo corre **localmente**: no se envía audio ni texto a ningún servidor.
+
+##  Características principales
+
+-  **Captura de audio del sistema** vía WASAPI loopback (`pyaudiowpatch`),
+  sin necesidad de micrófono ni cable virtual.
+-  **Transcripción offline** con Kroko ASR (modelos `kroko_es_fp32` y
+  `kroko_en_fp32` en formato sherpa-onnx).
+-  **Traducción EN↔ES** con Argos Translate + Stanza (modo offline forzado).
+-  **Detección automática de idioma** con VoxLingua107 + Silero VAD.
+-  **Glosario léxico** con `rapidfuzz`: asistencia fonética, morfológica,
+  anclajes en español, diccionario médico y farmacología ampliada.
+-  **Interfaz Tkinter** con:
+  - Tarjetas de intervención (verticales u horizontales).
+  - 9 temas predefinidos (Original, Bubblegum, Profesional, Ocean, TerpiAmiga,
+    Midnight, Cyberpunk, Sakura Night, Cassette Futurism).
+  - Modo dislexia (OpenDyslexic), modo TDAH, modos de daltonismo y visión cansada.
+  - Trituradora automática de historial (límite configurable).
+-  **Pausa/reanudación** de captura con F9.
+-  **Renovación de reconocedores** sin recargar modelos (F2 / mantenimiento
+  por silencio).
+-  **Perfilado de RAM/CPU** integrado (`psutil`) con logs detallados.
+-  **Reporte de fallo automático** con entorno, estado y últimas líneas del log.
+
+---
+
+##  Requisitos
+
+- **Windows 10/11** (WASAPI loopback es exclusivo de Windows).
+- **Python 3.9+**.
+- **eSpeak NG** instalado a nivel de sistema (dependencia de Argos Translate).
